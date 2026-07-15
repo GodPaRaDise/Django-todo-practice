@@ -1,0 +1,228 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ثبت‌نام | Todo App</title>
+    <link rel="stylesheet" href="{% static 'CSS/style.css' %}">
+    <style>
+        @font-face {
+            font-family: "irsans";
+            src: url("{% static 'CSS/Font/IRANSansWeb.woff2' %}");
+        }
+        *{
+            font-family: "irsans";
+        }
+        /* استایل‌های مخصوص صفحه ثبت‌نام */
+        .register-container {
+            max-width: 500px;
+            margin: 60px auto;
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 45px 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .register-container h2 {
+            color: #38bdf8;
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .register-container .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 35px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #64748b;
+        }
+
+        .form-group .help-text {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 14px;
+            background: #38bdf8;
+            color: #0f172a;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.35);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #94a3b8;
+        }
+
+        .login-link a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* پیام‌های خطا */
+        .error-message {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid #ef4444;
+            color: #fca5a5;
+            padding: 12px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .error-message ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .error-message li {
+            margin: 5px 0;
+        }
+
+        /* پیام موفقیت */
+        .success-message {
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid #10b981;
+            color: #6ee7b7;
+            padding: 12px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        /* پاسخگو */
+        @media (max-width: 500px) {
+            .register-container {
+                margin: 30px 15px;
+                padding: 30px 20px;
+            }
+
+            .register-container h2 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- هدر -->
+    <header>
+        <h1>Todo App</h1>
+        <nav>
+            <a href="{% url 'index' %}">Home</a>
+            <a href="{% url 'account:login' %}">Login</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="register-container">
+            <h2>عضو شوید 🚀</h2>
+            <p class="subtitle">ثبت‌نام کنید و مدیریت کارهای خود را شروع کنید</p>
+
+            <!-- نمایش خطاها -->
+                {% if messages %}
+                    {% for item in messages %}
+                        <div class="error-message">
+                            <ul>
+                                <li>{{item}}</li>
+                            </ul>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            <!-- فرم ثبت‌نام -->
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="username">نام کاربری</label>
+                    <input type="text" name="username" id="username" 
+                           placeholder="نام کاربری خود را انتخاب کنید" required>
+                    <span class="help-text">حداقل ۳ کاراکتر</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password1">رمز عبور</label>
+                    <input type="password" name="password1" id="password1" 
+                           placeholder="رمز عبور خود را وارد کنید" required>
+                    <span class="help-text">حداقل ۸ کاراکتر</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password2">تکرار رمز عبور</label>
+                    <input type="password" name="password2" id="password2" 
+                           placeholder="رمز عبور را دوباره وارد کنید" required>
+                </div>
+
+                <button type="submit" class="register-btn">ثبت‌نام</button>
+            </form>
+
+            <div class="login-link">
+                قبلاً ثبت‌نام کردید؟ <a href="{% url 'account:login' %}">وارد شوید</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Todo App. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

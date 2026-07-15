@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Todo</title>
+    <link rel="stylesheet" href="{% static 'Todo_app/CSS/style.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/style.css' %}">
+
+</head>
+<body>
+
+<header>
+    <h1>Todo App</h1>
+
+    <nav>
+        <a href="{% url 'index' %}">Home</a>
+        <a href="{% url 'account:logout' %}">Logout</a>
+    </nav>
+</header>
+
+<main>
+
+    <div class="container">
+
+    <h2>Create Todo</h2>
+
+    <form class="form" method="post">
+        {% csrf_token %}
+        <div>
+            <label>Title</label>
+            <input type="text" name="title" placeholder="Enter todo title">
+        </div>
+
+        <div>
+            <label>Description</label>
+            <textarea placeholder="Write your task..." name="description"></textarea>
+        </div>
+
+        <div class="checkbox">
+            <input type="checkbox" name="status" id="done">
+            <label for="done">Completed</label>
+        </div>
+
+        <button>Create Todo</button>
+
+    </form>
+
+</div>
+
+</main>
+
+</body>
+</html>
